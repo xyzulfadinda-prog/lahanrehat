@@ -1,0 +1,325 @@
+/*!
+ * LAHANREHAT - Tema utama (hijau alam / lahan pertanian)
+ * Dimuat SETELAH adminlte.css. Hanya menimpa warna dan gaya komponen,
+ * tidak mengubah struktur AdminLTE / Bootstrap.
+ */
+
+/* ---------- 1. Palet warna ---------- */
+:root,
+[data-bs-theme="light"] {
+  --lr-green-900: #1f4a36;   /* hijau tua (sidebar, judul) */
+  --lr-green-800: #24553e;   /* hijau tua utama */
+  --lr-green-700: #2f6b4f;   /* hijau alami (tombol, aksen utama) */
+  --lr-green-600: #3d7d5e;   /* hover */
+  --lr-sage:      #a9c5a0;   /* hijau muda / sage */
+  --lr-sage-100:  #e4eee0;   /* sage sangat muda (striped, hover) */
+  --lr-cream:     #f1ebd7;   /* cream / beige */
+  --lr-cream-50:  #f8f5ea;
+  --lr-bg:        #f5f6f0;   /* latar halaman */
+  --lr-ink:       #26332c;   /* teks utama */
+  --lr-muted:     #6b7a71;   /* abu-abu lembut */
+  --lr-border:    #dde4d8;
+  --lr-warn:      #e9dfb5;   /* status: peringatan (sand) */
+  --lr-warn-ink:  #6a5a1c;
+  --lr-danger:    #a4473d;   /* status: gagal (merah bata redup) */
+
+  --bs-primary: var(--lr-green-700);
+  --bs-primary-rgb: 47, 107, 79;
+  --bs-success: var(--lr-green-600);
+  --bs-success-rgb: 61, 125, 94;
+  --bs-info: var(--lr-sage);
+  --bs-info-rgb: 169, 197, 160;
+  --bs-warning: var(--lr-warn);
+  --bs-warning-rgb: 233, 223, 181;
+  --bs-danger: var(--lr-danger);
+  --bs-danger-rgb: 164, 71, 61;
+  --bs-secondary: #7b8780;
+  --bs-secondary-rgb: 123, 135, 128;
+  --bs-link-color: var(--lr-green-700);
+  --bs-link-color-rgb: 47, 107, 79;
+  --bs-link-hover-color: var(--lr-green-900);
+  --bs-link-hover-color-rgb: 31, 74, 54;
+  --bs-body-color: var(--lr-ink);
+  --bs-tertiary-bg: var(--lr-bg);
+  --bs-border-color: var(--lr-border);
+  --bs-primary-bg-subtle: var(--lr-sage-100);
+  --bs-success-bg-subtle: var(--lr-sage-100);
+  --bs-primary-text-emphasis: var(--lr-green-900);
+  --bs-success-text-emphasis: var(--lr-green-900);
+}
+
+body {
+  color: var(--lr-ink);
+  background-color: var(--lr-bg);
+}
+
+a { color: var(--lr-green-700); }
+a:hover { color: var(--lr-green-900); }
+
+/* ---------- 2. Tombol ---------- */
+.btn { border-radius: .5rem; font-weight: 500; }
+
+.btn-primary,
+.btn-success {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--lr-green-700);
+  --bs-btn-border-color: var(--lr-green-700);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--lr-green-900);
+  --bs-btn-hover-border-color: var(--lr-green-900);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--lr-green-900);
+  --bs-btn-active-border-color: var(--lr-green-900);
+  --bs-btn-focus-shadow-rgb: 47, 107, 79;
+  --bs-btn-disabled-bg: var(--lr-green-700);
+  --bs-btn-disabled-border-color: var(--lr-green-700);
+}
+
+/* Edit / Detail: sage, supaya tidak bertabrakan dengan hijau utama */
+.btn-warning,
+.btn-info {
+  --bs-btn-color: var(--lr-green-900);
+  --bs-btn-bg: var(--lr-sage);
+  --bs-btn-border-color: var(--lr-sage);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--lr-green-700);
+  --bs-btn-hover-border-color: var(--lr-green-700);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--lr-green-800);
+  --bs-btn-active-border-color: var(--lr-green-800);
+  --bs-btn-focus-shadow-rgb: 169, 197, 160;
+}
+
+.btn-danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--lr-danger);
+  --bs-btn-border-color: var(--lr-danger);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #8a372f;
+  --bs-btn-hover-border-color: #8a372f;
+  --bs-btn-active-bg: #7a2f28;
+  --bs-btn-active-border-color: #7a2f28;
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--lr-green-900);
+  --bs-btn-bg: var(--lr-cream);
+  --bs-btn-border-color: #ddd5b8;
+  --bs-btn-hover-color: var(--lr-green-900);
+  --bs-btn-hover-bg: #e6dec3;
+  --bs-btn-hover-border-color: #d3caa4;
+  --bs-btn-active-color: var(--lr-green-900);
+  --bs-btn-active-bg: #ddd5b8;
+  --bs-btn-active-border-color: #ccc3a0;
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 .2rem rgba(47, 107, 79, .22);
+}
+
+/* ---------- 3. Warna utilitas (small-box, badge, text-bg) ---------- */
+.text-bg-primary,   .bg-primary   { background-color: var(--lr-green-800) !important; color: #fff !important; }
+.text-bg-success,   .bg-success   { background-color: var(--lr-green-700) !important; color: #fff !important; }
+.text-bg-info,      .bg-info      { background-color: var(--lr-sage) !important;      color: var(--lr-green-900) !important; }
+.text-bg-warning,   .bg-warning   { background-color: var(--lr-warn) !important;      color: var(--lr-warn-ink) !important; }
+.text-bg-danger,    .bg-danger    { background-color: var(--lr-danger) !important;    color: #fff !important; }
+.text-bg-secondary, .bg-secondary { background-color: #7b8780 !important;             color: #fff !important; }
+
+.text-success   { color: var(--lr-green-700) !important; }
+.text-primary   { color: var(--lr-green-800) !important; }
+.text-secondary { color: var(--lr-muted) !important; }
+.text-danger    { color: var(--lr-danger) !important; }
+
+.badge { font-weight: 500; padding: .4em .7em; border-radius: 999px; }
+
+.alert-danger {
+  background: #f6e7e4; border-color: #e6c3be; color: #7a2f28;
+}
+.alert-success {
+  background: var(--lr-sage-100); border-color: var(--lr-sage); color: var(--lr-green-900);
+}
+
+/* ---------- 4. Layout: navbar, sidebar, header halaman, footer ---------- */
+.app-header {
+  background: #fff;
+  border-bottom: 1px solid var(--lr-border);
+}
+.app-header .nav-link { color: var(--lr-green-800); }
+
+.app-sidebar,
+.app-sidebar[data-bs-theme="dark"] {
+  background-color: var(--lr-green-900) !important;
+  --lte-sidebar-color: #d8e5d6;
+  --lte-sidebar-hover-color: #fff;
+  --lte-sidebar-hover-bg: rgba(255, 255, 255, .08);
+  --lte-sidebar-active-color: #fff;
+  --lte-sidebar-menu-active-color: #fff;
+  --lte-sidebar-menu-active-bg: var(--lr-green-700);
+  --lte-sidebar-header-color: var(--lr-sage);
+}
+.app-sidebar .sidebar-brand {
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.app-sidebar .sidebar-brand .brand-link,
+.app-sidebar .sidebar-brand .brand-text,
+.app-sidebar .sidebar-brand .bi {
+  color: #fff !important;
+}
+.app-sidebar .nav-header {
+  color: var(--lr-sage);
+  font-size: .72rem;
+  letter-spacing: .06em;
+}
+.app-sidebar .nav-link { border-radius: .5rem; }
+.app-sidebar .nav-link.text-danger { color: #f0b8b1 !important; }
+
+.app-content-header h1,
+.app-content-header h3 {
+  color: var(--lr-green-900);
+  font-weight: 600;
+}
+.app-content-header .breadcrumb { margin-bottom: 0; font-size: .9rem; }
+.app-content-header .breadcrumb a { color: var(--lr-green-700); }
+
+.app-footer {
+  background: #fff;
+  color: var(--lr-muted);
+  border-top: 1px solid var(--lr-border);
+}
+
+.app-main { min-width: 0; }
+
+/* ---------- 5. Card ---------- */
+.card {
+  border: 1px solid var(--lr-border);
+  border-radius: .75rem;
+  box-shadow: 0 1px 2px rgba(36, 85, 62, .06);
+  background: #fff;
+}
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid var(--lr-border);
+  border-radius: .75rem .75rem 0 0;
+  padding: .9rem 1.1rem;
+}
+.card-title {
+  color: var(--lr-green-900);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+.card-body { padding: 1.1rem; }
+.card.card-success.card-outline,
+.card.card-primary.card-outline {
+  border-top: 3px solid var(--lr-green-700);
+}
+
+/* Kotak statistik dashboard */
+.small-box {
+  border-radius: .75rem;
+  box-shadow: 0 1px 3px rgba(36, 85, 62, .18);
+}
+.small-box .inner h3 { font-weight: 700; }
+.small-box .small-box-icon { opacity: .28; }
+
+/* ---------- 6. Tabel ---------- */
+.table {
+  --bs-table-striped-bg: var(--lr-cream-50);
+  --bs-table-hover-bg: var(--lr-sage-100);
+  --bs-table-border-color: var(--lr-border);
+  vertical-align: middle;
+}
+.table > thead > tr > th {
+  background: var(--lr-sage-100);
+  color: var(--lr-green-900);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--lr-sage);
+}
+.table td .btn + .btn,
+.table td .btn + form { margin-left: .25rem; }
+.table td img { max-width: 100%; height: auto; }
+
+/* ---------- 7. Form ---------- */
+.form-group { margin-bottom: 1rem; }
+.form-group > label,
+.form-label {
+  display: block;
+  font-weight: 500;
+  color: var(--lr-green-900);
+  margin-bottom: .35rem;
+}
+.form-control,
+.form-select {
+  border-color: #cfd8cb;
+  border-radius: .5rem;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--lr-green-700);
+}
+.form-check-input:checked {
+  background-color: var(--lr-green-700);
+  border-color: var(--lr-green-700);
+}
+
+.modal-content { border-radius: .75rem; border: 0; }
+.modal-header { border-bottom-color: var(--lr-border); }
+
+/* ---------- 8. Gambar ---------- */
+img { max-width: 100%; height: auto; }
+
+/* ---------- 9. Responsive ---------- */
+@media (max-width: 991.98px) {
+  .app-content-header .row > [class*="col-"] { text-align: left; }
+}
+
+@media (max-width: 575.98px) {
+  .app-content-header h1,
+  .app-content-header h3 { font-size: 1.2rem; }
+  .app-content-header .breadcrumb { margin-top: .35rem; }
+
+  .card-body { padding: .85rem; }
+  .card-header .card-tools {
+    float: none !important;
+    margin: .6rem 0 0;
+  }
+  .card-header .card-tools .btn { width: 100%; }
+
+  /* input cukup besar & tidak memicu zoom otomatis di iOS */
+  .form-control,
+  .form-select { min-height: 44px; font-size: 16px; }
+  textarea.form-control { min-height: 96px; }
+
+  .btn { min-height: 40px; }
+  .btn-sm { min-height: 36px; padding: .4rem .7rem; }
+  form .btn + .btn { margin-top: .4rem; }
+
+  .table { font-size: .88rem; }
+  .table > :not(caption) > * > * { padding: .5rem .55rem; }
+
+  .small-box .inner h3 { font-size: 1.7rem; }
+  .app-footer { font-size: .85rem; text-align: center; }
+}
+
+
+/* ---------- Status badge (pengganti helper.php) ---------- */
+.badge[class*="status-"] { text-transform: capitalize; }
+.status-tersedia, .status-disetujui, .status-terverifikasi,
+.status-sudah_diserahkan, .status-aktif {
+  background-color: var(--lr-green-700); color: #fff;
+}
+.status-menunggu, .status-menunggu_persetujuan,
+.status-belum_diserahkan, .status-dipesan {
+  background-color: var(--lr-warn); color: var(--lr-warn-ink);
+}
+.status-selesai, .status-disewa {
+  background-color: var(--lr-sage); color: var(--lr-green-900);
+}
+.status-ditolak, .status-tidak_tersedia {
+  background-color: var(--lr-danger); color: #fff;
+}
+.status-belum_ditentukan {
+  background-color: #7b8780; color: #fff;
+}
